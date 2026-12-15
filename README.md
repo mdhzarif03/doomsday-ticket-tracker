@@ -8,7 +8,7 @@ A small availability-monitoring dashboard that checks Star Cineplex's public mov
 
 - Checks the public Star Cineplex website and its ticket portal.
 - Looks for the Avengers: Doomsday listing and visible booking actions.
-- Refreshes automatically every two minutes while the dashboard is open.
+- Refreshes automatically every 30 seconds while the dashboard is open.
 - Can show browser notifications while the dashboard is open and the browser grants notification permission.
 - Shows source reachability, the latest check, and the evidence used for the status.
 - Links back to the official site for confirmation and booking.
@@ -38,11 +38,11 @@ Open http://localhost:3000.
 2. Keep the framework preset as Next.js.
 3. Deploy. No database or API key is required for the current version.
 
-No scheduled background job is configured in this version. The two-minute automatic refresh is performed by the open dashboard in the browser. A closed browser will not run that browser timer.
+No scheduled background job is configured in this version. The 30-second automatic refresh is performed by the open dashboard in the browser. A closed browser will not run that browser timer.
 
 ## Notifications and limitations
 
-Browser notifications require permission. In this version, the dashboard must remain open in a browser for the two-minute checks and immediate browser notification flow to work. Closing the tab or browser stops client-side polling.
+Browser notifications require permission. In this version, the dashboard must remain open in a browser for the 30-second checks and immediate browser notification flow to work. Closing the tab or browser stops client-side polling.
 
 A future background-notification version can use Web Push subscriptions plus persistent storage and a more frequent scheduled worker. That requires additional infrastructure and configuration.
 
