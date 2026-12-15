@@ -77,7 +77,7 @@ export default function Home() {
   const [lastChecked, setLastChecked] = useState<string | null>(null);
   const [nextCheck, setNextCheck] = useState<number>(POLL_INTERVAL);
 
-  const checkNow = useCallback(async (manual = false) => {
+  const checkNow = useCallback(async () => {
     if (inFlight.current) return;
     inFlight.current = true;
     setChecking(true);
@@ -120,7 +120,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    void checkNow(true);
+    void checkNow();
   }, []); // Initial check only.
 
   useEffect(() => {
@@ -219,7 +219,7 @@ export default function Home() {
             </div>
           </div>
           <div className="status-actions">
-            <button className="button button-primary" onClick={() => void checkNow(true)} disabled={checking}>
+            <button className="button button-primary" onClick={() => void checkNow()} disabled={checking}>
               <RefreshCw size={15} className={checking ? "spin" : ""} /> Check now
             </button>
             <button className="button button-quiet" onClick={() => setMonitoring((value) => !value)}>
