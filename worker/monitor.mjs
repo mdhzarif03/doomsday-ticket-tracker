@@ -68,7 +68,7 @@ async function inspect(source, context) {
           const showLink = [...node.querySelectorAll("a[href]")].find((anchor) =>
             /\/shows\/[^/]+\/seats/i.test(anchor.getAttribute("href") ?? "")
           );
-          if (pattern.test(containerText) && showLink) {
+          if (pattern.test(containerText) && containerText.length < 1800 && showLink) {
             matchingContainer = containerText.replace(/\s+/g, " ").trim().slice(0, 500);
             bookingUrl = new URL(showLink.getAttribute("href"), location.href).toString();
             break;
@@ -175,7 +175,6 @@ async function runCheck() {
     try {
       const sources = await Promise.all(SOURCES.map((source) => inspect(source, context)));
       const showtimes = sources.find((source) => source.label === "Public showtimes");
-      const nowShowing = sources.find((source) => source.label === "Now showing");
       const comingSoon = sources.find((source) => source.label === "Coming soon");
 
       const available = showtimes?.status === "available" ? showtimes : null;
