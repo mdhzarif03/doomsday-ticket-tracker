@@ -16,13 +16,13 @@ type SourceResult = {
   bookingUrl: string | null;
 };
 
-const TARGET_TITLE = /avengers\\s*[:\\-–]?\\s*doomsday/i;
-const BOOKING_WORDS = /\\b(book\\s*now|buy\\s*tickets?|book\\s*tickets?|select\\s*show|choose\\s*show|available\\s*now|get\\s*tickets?)\\b/i;
-const UPCOMING_WORDS = /\\b(coming\\s*soon|upcoming|not\\s*yet\\s*available|tickets?\\s*(will\\s*be|go)\\s*(on\\s*sale|available))\\b/i;
+const TARGET_TITLE = /avengers\s*[:\-–]?\s*doomsday/i;
+const BOOKING_WORDS = /\b(book\s*now|buy\s*tickets?|book\s*tickets?|select\s*show|choose\s*show|available\s*now|get\s*tickets?)\b/i;
+const UPCOMING_WORDS = /\b(coming\s*soon|upcoming|not\s*yet\s*available|tickets?\s*(will\s*be|go)\s*(on\s*sale|available))\b/i;
 const SOURCES = ["https://starcineplex.com/", "https://ticket.cineplexbd.com/home"];
 
 function cleanText(value: string) {
-  return value.replace(/\\s+/g, " ").trim();
+  return value.replace(/\s+/g, " ").trim();
 }
 
 function findStructuredTitle($: cheerio.CheerioAPI) {
@@ -65,14 +65,12 @@ async function inspectSource(url: string): Promise<SourceResult> {
       $('meta[property="og:title"]').attr("content") ?? "",
       $('meta[name="description"]').attr("content") ?? "",
     ].join(" ");
-    const scriptText = $("script").map((_, node) => $(node).html() ?? "").get().join(" ");
     const rawHasTitle = TARGET_TITLE.test(html);
     const pageTitleHasMovie = TARGET_TITLE.test(titleTag) || TARGET_TITLE.test(metaText);
-    const structuredBooking = /availability|offers|potentialAction/i.test(scriptText) && TARGET_TITLE.test(scriptText);
 
-    const visible = $("body").clone();
+    const visible = cheerio.load($.html("body") ?? "");
     visible("script, style, noscript, svg, nav, footer").remove();
-    const pageText = cleanText(visible.text());
+    const pageText = cleanText(visible("body").text());
     const titleNode = visible("a, h1, h2, h3, h4, article, li, [class*=movie], [class*=film], [class*=card]")
       .filter((_, element) => TARGET_TITLE.test(cleanText($(element).text())))
       .first();
