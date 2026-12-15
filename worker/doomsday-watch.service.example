@@ -1,0 +1,15 @@
+[Unit]
+Description=Doomsday Watch Star Cineplex browser monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/doomsday-ticket-tracker/worker
+EnvironmentFile=%h/doomsday-ticket-tracker/worker/.env
+ExecStart=/bin/bash -lc 'npm start'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
