@@ -52,6 +52,21 @@ npm start
 
 The worker starts checking immediately and repeats every 30 seconds. Keep it running with systemd or another process manager. Put it behind HTTPS using a reverse proxy, and expose only the monitor service's HTTPS endpoint. Do not expose the secret in frontend code or commit it to Git.
 
+### Keep it running with systemd (Ubuntu)
+
+After cloning the repository into `~/doomsday-ticket-tracker` and creating `worker/.env`:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp worker/doomsday-watch.service.example ~/.config/systemd/user/doomsday-watch.service
+systemctl --user daemon-reload
+systemctl --user enable --now doomsday-watch
+systemctl --user status doomsday-watch
+```
+
+If the repository is in a different directory, edit `WorkingDirectory` and `EnvironmentFile` in the copied service file first. Keep the service running with your normal user account. Configure an HTTPS reverse proxy and DNS name for the worker, then set that HTTPS URL as `MONITOR_WORKER_URL` in Vercel.
+
+
 Endpoints:
 - `GET /health`: basic health status.
 - `GET /status`: latest monitor result; requires `Authorization: Bearer <WORKER_SECRET>`.
