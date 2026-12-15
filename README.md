@@ -1,66 +1,96 @@
 # Doomsday Watch
 
-A small availability-monitoring dashboard that checks Star Cineplex's public movie listing and ticket portal for **Avengers: Doomsday**.
+An independent monitor for **Avengers: Doomsday** listings and showtimes on Star Cineplex Bangladesh.
 
-> This project is an independent fan-made monitor. It is not affiliated with Marvel Studios or Star Cineplex, and it does not reserve or purchase tickets.
+> Not affiliated with Marvel Studios or Star Cineplex. This project does not reserve or purchase tickets.
 
-## What it does
+## How monitoring works
 
-- Checks the public Star Cineplex website and its ticket portal.
-- Looks for the Avengers: Doomsday listing and visible booking actions.
-- Refreshes automatically every 30 seconds while the dashboard is open.
-- Can show browser notifications while the dashboard is open and the browser grants notification permission.
-- Shows source reachability, the latest check, and the evidence used for the status.
-- Links back to the official site for confirmation and booking.
+- A dedicated Playwright browser worker runs continuously on a VPS.
+- Every 30 seconds it reads Star Cineplex's public showtimes, now-showing, and coming-soon pages as a normal browser would.
+- A showtime is only marked as potentially bookable when a seat-selection link appears in the same movie listing.
+- The dashboard reads the worker's latest result. It can be closed without stopping the VPS monitor.
+- Browser notifications appear while the dashboard is open. They are not push notifications when the browser is closed.
+- If Star Cineplex blocks the browser or shows a bot check, the worker reports an unconfirmed result. It does not attempt to bypass the restriction.
 
-## Stack
+## Architecture
 
-- Next.js 15 / React 19
-- TypeScript
-- Tailwind CSS 4
-- Cheerio for server-side HTML parsing
-- Vercel Functions
+- Dashboard: Next.js 15 / React 19 / TypeScript / Tailwind CSS 4, deployable on Vercel.
+- Monitor: Node.js + Playwright Chromium, intended to run continuously on a VPS.
+- Private worker endpoint: HTTP bearer-secret authentication between the dashboard server and monitor worker.
+- No unofficial API, user login, personal account token, or ticket-purchase action is used.
 
-## Run locally
+## 1. Deploy the dashboard
 
-Requires Node.js 20.9 or newer.
+Deploy the repository to Vercel as a standard Next.js project.
+
+Set these environment variables in the Vercel project:
+
+- `MONITOR_WORKER_URL`: the HTTPS base URL of the monitor worker, without a trailing slash.
+- `MONITOR_WORKER_SECRET`: a long random secret shared only with the worker.
+
+The dashboard's `/api/check` route reads the worker's authenticated `/status` endpoint.
+
+## 2. Run the monitor on a VPS
+
+The worker is in the `worker/` directory. Requirements: Node.js 20.9+ and a Linux VPS.
+
+```bash
+cd worker
+npm install
+npx playwright install --with-deps chromium
+cp .env.example .env
+```
+
+Set `WORKER_SECRET` in `worker/.env` to the exact same secret as `MONITOR_WORKER_SECRET` in Vercel. Set `PORT=8787` unless you choose another port.
+
+Start it:
+
+```bash
+npm start
+```
+
+The worker starts checking immediately and repeats every 30 seconds. Keep it running with systemd or another process manager. Put it behind HTTPS using a reverse proxy, and expose only the monitor service's HTTPS endpoint. Do not expose the secret in frontend code or commit it to Git.
+
+Endpoints:
+- `GET /health`: basic health status.
+- `GET /status`: latest monitor result; requires `Authorization: Bearer <WORKER_SECRET>`.
+
+## 3. Verify
+
+1. Open `https://your-monitor-host/health` and confirm it returns `ok: true`.
+2. Add the two environment variables to Vercel and redeploy the dashboard.
+3. Open the dashboard and check that all three source rows show actual reachability and evidence.
+4. Compare the result with the official [Star Cineplex showtimes page](https://starcineplex.com/showtimes).
+
+A status of `unknown` is intentional when the site cannot be read reliably. `not_listed` is only returned when all three public pages load and the movie title is absent. `available` means a seat-selection link was found, not that a seat is guaranteed to remain available.
+
+## Local development
+
+Dashboard:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Worker:
 
-## Deploy to Vercel
-
-1. Import this repository into Vercel.
-2. Keep the framework preset as Next.js.
-3. Deploy. No database or API key is required for the current version.
-
-No scheduled background job is configured in this version. The 30-second automatic refresh is performed by the open dashboard in the browser. A closed browser will not run that browser timer.
-
-## Notifications and limitations
-
-Browser notifications require permission. In this version, the dashboard must remain open in a browser for the 30-second checks and immediate browser notification flow to work. Closing the tab or browser stops client-side polling.
-
-A future background-notification version can use Web Push subscriptions plus persistent storage and a more frequent scheduled worker. That requires additional infrastructure and configuration.
-
-The checker uses public page HTML and conservative text heuristics. If Star Cineplex changes its page structure, blocks automated requests, or renders listings only after client-side scripts run, the result may be `unknown` or inaccurate. A detected booking action is a signal, not a guarantee that seats remain available. Always verify directly on the official Star Cineplex website before purchasing.
+```bash
+cd worker
+npm install
+npx playwright install chromium
+WORKER_SECRET=replace-with-a-long-random-secret npm start
+```
 
 ## Project structure
 
 ```
 app/
-  api/check/route.ts   # Server-side source checker
-  globals.css          # Dashboard styling
-  layout.tsx           # App metadata and root layout
-  page.tsx             # Monitoring dashboard
+  api/check/route.ts   # Authenticated proxy to the VPS monitor
+  page.tsx             # Dashboard
+worker/
+  monitor.mjs          # Persistent public-page browser monitor
+  package.json
+  .env.example
 ```
-
-## Sources checked
-
-- https://starcineplex.com/
-- https://ticket.cineplexbd.com/home
-
-Please keep checks respectful. Do not attempt to bypass access controls, bot challenges, authentication, or other restrictions on either website.
