@@ -56,13 +56,8 @@ async function inspectSource(url: string): Promise<SourceResult> {
     let bookingUrl: string | null = null;
 
     if (titleNode.length) {
-      const ancestors = titleNode.parents().toArray();
-      const card = ancestors.find((element) => {
-        const tag = element.tagName?.toLowerCase() ?? "";
-        const className = String($(element).attr("class") ?? "");
-        return ["article", "li"].includes(tag) || /movie|film|card|listing/i.test(className);
-      });
-      const context = card ? $(card) : titleNode.parent();
+      const card = titleNode.closest("article, li, [class*=movie], [class*=film], [class*=card]");
+      const context = card.length ? card : titleNode.parent();
       relevantText = context.text().replace(/\s+/g, " ").trim();
 
       const link = context.find("a[href]").addBack("a[href]").filter((_, element) => {
