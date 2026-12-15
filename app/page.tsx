@@ -171,16 +171,13 @@ export default function Home() {
 
         <div className="movie-panel">
           <div className="movie-art">
-            <div className="art-grid" />
-            <div className="art-glow" />
-            <div className="art-content">
-              <span className="art-kicker">MARVEL STUDIOS PRESENTS</span>
-              <div className="avengers-symbol">A</div>
-              <div className="art-title">DOOMSDAY</div>
-              <div className="art-rule" />
-              <span className="art-caption">AVENGERS</span>
-            </div>
-            <span className="art-corner">01 / 01</span>
+            <div className="poster-backdrop" />
+            <img
+              className="movie-poster"
+              src="https://lumiere-a.akamaihd.net/v1/images/p_disneymovies_avengers_doomsday_final_poster_6418ce17.jpeg"
+              alt="Official Avengers: Doomsday movie poster featuring Doctor Doom"
+            />
+            <span className="art-corner">MARVEL STUDIOS · 2026</span>
           </div>
 
           <div className="movie-info">
