@@ -41,7 +41,7 @@ type CheckResult = {
   sources: SourceResult[];
 };
 
-const POLL_INTERVAL = 120_000;
+const POLL_INTERVAL = 30_000;
 const LAST_NOTIFIED_KEY = "doomsday-watch:last-notified";
 
 function formatTime(value?: string) {
@@ -241,7 +241,7 @@ export default function Home() {
           <div className="metric-card">
             <div className="metric-label"><RefreshCw size={14} /> NEXT CHECK</div>
             <div className="metric-value">{monitoring ? (checking ? "Checking…" : `in ${Math.ceil(nextCheck / 1000)}s`) : "Paused"}</div>
-            <div className="metric-note">Every 2 minutes while this page is open</div>
+            <div className="metric-note">Every 30 seconds while this page is open</div>
           </div>
           <div className="metric-card">
             <div className="metric-label"><Wifi size={14} /> SOURCES ONLINE</div>
