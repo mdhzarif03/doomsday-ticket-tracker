@@ -57,7 +57,7 @@ function formatTime(value?: string) {
 function statusCopy(status: CheckStatus) {
   switch (status) {
     case "available":
-      return { label: "Tickets may be available", detail: "A booking action was detected. Open the official site to confirm.", tone: "available" };
+      return { label: "Bookable showtime detected", detail: "A seat-selection link appeared beside the movie. Open Star Cineplex to confirm current seats.", tone: "available" };
     case "upcoming":
       return { label: "Coming soon", detail: "The movie is listed, but ticket sales do not appear to be open.", tone: "upcoming" };
     case "not_listed":
@@ -94,8 +94,8 @@ export default function Home() {
         const notifiedKey = localStorage.getItem(LAST_NOTIFIED_KEY);
         const fingerprint = data.status + ":" + data.bookingUrl;
         if (notifiedKey !== fingerprint) {
-          new Notification("Avengers: Doomsday tickets may be available", {
-            body: "Star Cineplex appears to show a booking option. Open the official page to verify.",
+          new Notification("Avengers: Doomsday showtime detected", {
+            body: "Star Cineplex shows a seat-selection link. Open the official page to verify current availability.",
             icon: "/icon.svg",
             tag: "doomsday-ticket-availability",
           });
@@ -231,8 +231,8 @@ export default function Home() {
 
         {result?.status === "available" && (
           <div className="availability-banner">
-            <div><BellRing size={18} /><strong>Possible ticket availability detected.</strong> Confirm on Star Cineplex before making plans.</div>
-            <a href={result.bookingUrl} target="_blank" rel="noreferrer">Open booking page <ExternalLink size={13} /></a>
+            <div><BellRing size={18} /><strong>Bookable showtime detected.</strong> Confirm that seats are still available before making plans.</div>
+            <a href={result.bookingUrl} target="_blank" rel="noreferrer">Open seat selection <ExternalLink size={13} /></a>
           </div>
         )}
 
@@ -240,7 +240,7 @@ export default function Home() {
           <div className="metric-card">
             <div className="metric-label"><Activity size={14} /> LAST CHECK</div>
             <div className="metric-value">{formatTime(lastChecked ?? undefined)}</div>
-            <div className="metric-note">Local browser time</div>
+            <div className="metric-note">VPS monitor time · Bangladesh</div>
           </div>
           <div className="metric-card">
             <div className="metric-label"><RefreshCw size={14} /> NEXT CHECK</div>
@@ -284,7 +284,7 @@ export default function Home() {
               {source.reachable ? <span className="source-status online">ONLINE</span> : <span className="source-status offline">CHECK</span>}
             </div>
           ))}
-          <a className="source-link" href="https://starcineplex.com/showtimes" target="_blank" rel="noreferrer">Open official ticket portal <ExternalLink size={13} /></a>
+          <a className="source-link" href="https://starcineplex.com/showtimes" target="_blank" rel="noreferrer">Open official showtimes <ExternalLink size={13} /></a>
         </div>
       </section>
 
@@ -305,7 +305,7 @@ export default function Home() {
               <span className="activity-time">{formatTime(result.checkedAt)}</span>
             </div>
           ))}
-          {!result && <div className="empty-activity"><LoaderCircle className="spin" size={17} /> Waiting for the first source check…</div>}
+          {!result && <div className="empty-activity"><LoaderCircle className="spin" size={17} /> Waiting for the first monitor result…</div>}
         </div>
         <p className="disclaimer">A detected seat-selection link means a showtime is listed, not that seats are guaranteed to remain available. Always verify directly with Star Cineplex. This project does not reserve or purchase tickets.</p>
       </section>
