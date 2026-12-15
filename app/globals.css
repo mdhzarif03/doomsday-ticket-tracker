@@ -257,3 +257,26 @@ h1 span { color: #e45a50; }
   .movie-poster { height: min(390px, 112vw); }
   .movie-info { background: rgba(12,13,18,.78); }
 }
+
+/* Compact green Doomsday theme */
+:root { --bg:#070b09; --panel:#0d1511; --panel-2:#111d16; --line:rgba(139,207,157,.14); --muted:#91a397; --text:#edf7ef; --red:#53b86e; --red-bright:#8be0a0; }
+html, body { background:var(--bg); }
+.ambient-one { background:#1d8b43; opacity:.16; } .ambient-two { background:#4a9e5b; opacity:.1; }
+.topbar { background:rgba(7,11,9,.86); }
+.brand-mark { border-color:rgba(99,205,125,.48); color:#8be0a0; background:rgba(65,160,88,.12); }
+.live-indicator i, .pulse-dot { background:#71df91; box-shadow:0 0 12px rgba(113,223,145,.65); }
+.hero::before { background-image:linear-gradient(180deg,rgba(3,9,5,.28),rgba(3,9,5,.62) 48%,var(--bg)),linear-gradient(90deg,rgba(3,9,5,.62),rgba(3,9,5,.12) 58%,rgba(3,9,5,.5)),url("https://lumiere-a.akamaihd.net/v1/images/pp_avengersdoomsday_marvel_banner_desktop_3c5198a2.jpeg?region=0,0,2048,878&width=1536"); filter:saturate(.78) hue-rotate(68deg); }
+.hero { padding-top:54px; } h1 { font-size:clamp(42px,6.3vw,68px); margin:18px 0 10px; } h1 span { color:#8be0a0; } .hero-copy { font-size:13px; }
+.movie-panel { margin-top:26px; grid-template-columns:minmax(220px,32%) minmax(0,68%); border-color:rgba(130,211,150,.2); background:linear-gradient(115deg,rgba(8,17,11,.94),rgba(10,17,13,.96)); }
+.movie-art { min-height:340px; background:radial-gradient(ellipse at 50% 45%,rgba(44,133,69,.25),transparent 62%),#080d09; } .movie-poster { height:310px; }
+.movie-info { padding:30px 36px; background:linear-gradient(110deg,rgba(8,15,10,.35),rgba(8,15,10,.84)); }
+.movie-overline, .section-kicker, .metric-label { color:#8bd99c; } .movie-info h2 { font-size:clamp(30px,3.6vw,42px); margin:13px 0 9px; } .movie-info h2 em { color:#8be0a0; } .movie-description { font-size:12px; line-height:1.65; }
+.movie-meta { margin-top:17px; padding-top:13px; } .meta-dot { background:#71df91; } .text-link, .source-link { color:#91e2a4; }
+.monitor-section { padding-top:48px; } .section-heading { margin-bottom:13px; } .section-heading h3 { font-size:21px; }
+.status-card { padding:18px 20px; background:linear-gradient(110deg,#0e1912,#0b120e); } .status-icon { color:#8be0a0; background:rgba(77,175,101,.12); border-color:rgba(113,223,145,.2); } .status-available { border-color:rgba(113,223,145,.35); background:linear-gradient(110deg,rgba(25,93,47,.24),#0b120e); }
+.button-primary { background:#278b49; color:#f4fff5; box-shadow:0 5px 18px rgba(39,139,73,.2); } .button-primary:hover { background:#35a65b; } .button-quiet { background:#142219; border-color:var(--line); }
+.metrics-grid { gap:10px; margin-top:10px; } .metric-card { padding:14px 16px; background:rgba(11,20,14,.9); } .metric-value { font-size:17px; margin-top:10px; }
+.lower-grid { padding-top:34px; gap:10px; } .panel { padding:19px; background:rgba(11,19,14,.94); } .panel-icon, .notification-symbol, .source-icon { color:#8be0a0; background:rgba(77,175,101,.12); } .notification-row { background:#101b14; }
+.activity-section { padding-top:40px; } .activity-list { background:rgba(11,19,14,.88); } .activity-check { color:#8be0a0; background:rgba(77,175,101,.13); }
+.status-available .status-icon { color:#8be0a0; } .availability-banner { border-color:rgba(113,223,145,.28); background:rgba(30,104,54,.15); color:#c5f0cf; } .availability-banner a { color:#e0ffe7; } .small-note svg, .source-status.online { color:#8be0a0; }
+@media (max-width:720px) { .hero { padding-top:42px; } .movie-panel { grid-template-columns:1fr; } .movie-art { min-height:0; } .movie-poster { height:min(330px,90vw); } .movie-info { padding:24px; } .monitor-section { padding-top:38px; } .lower-grid { padding-top:28px; } }
