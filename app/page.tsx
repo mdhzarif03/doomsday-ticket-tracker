@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   Bell,
@@ -67,6 +67,7 @@ function statusCopy(status: CheckStatus) {
 }
 
 export default function Home() {
+  const inFlight = useRef(false);
   const [result, setResult] = useState<CheckResult | null>(null);
   const [checking, setChecking] = useState(false);
   const [monitoring, setMonitoring] = useState(true);
@@ -77,7 +78,8 @@ export default function Home() {
   const [nextCheck, setNextCheck] = useState<number>(POLL_INTERVAL);
 
   const checkNow = useCallback(async (manual = false) => {
-    if (checking && !manual) return;
+    if (inFlight.current) return;
+    inFlight.current = true;
     setChecking(true);
     setError("");
     try {
@@ -102,10 +104,11 @@ export default function Home() {
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to check Star Cineplex right now.");
     } finally {
+      inFlight.current = false;
       setChecking(false);
       setNextCheck(POLL_INTERVAL);
     }
-  }, [checking, notifications, permission]);
+  }, [notifications, permission]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("Notification" in window)) {
@@ -167,7 +170,7 @@ export default function Home() {
       <section className="hero page-width">
         <div className="eyebrow"><span className="eyebrow-line" /> THE WAIT IS ALMOST OVER <span className="eyebrow-line" /></div>
         <h1>THE NEXT BIG<br /><span>OPENING NIGHT.</span></h1>
-        <p className="hero-copy">A quiet little watchtower for one very loud movie event.</p>
+        <p className="hero-copy">Tracking the moment Earth’s mightiest heroes hit the big screen.</p>
 
         <div className="movie-panel">
           <div className="movie-art">
@@ -183,7 +186,7 @@ export default function Home() {
           <div className="movie-info">
             <div className="movie-overline"><Film size={14} /> FEATURED MONITOR</div>
             <h2>Avengers:<br /><em>Doomsday</em></h2>
-            <p className="movie-description">Watching Star Cineplex for the moment tickets go on sale. No refreshing the page every five minutes. That's our job now.</p>
+            <p className="movie-description">Watching Star Cineplex for the moment tickets go on sale. Automatic checks every 30 seconds while this dashboard is open.</p>
             <div className="movie-meta">
               <span><span className="meta-dot" /> STAR CINEPLEX</span>
               <span>BD · ALL BRANCHES</span>
