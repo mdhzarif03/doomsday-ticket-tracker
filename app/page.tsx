@@ -295,7 +295,7 @@ export default function Home() {
         </div>
         {error && <div className="error-row"><CircleAlert size={16} /> {error}</div>}
         <div className="activity-list">
-          {result?.sources.map((source, index) => (
+          {result?.sources.map((source) => (
             <div className="activity-row" key={source.url}>
               <div className={source.reachable ? "activity-check" : "activity-check warning"}>{source.reachable ? <Check size={14} /> : <WifiOff size={14} />}</div>
               <div className="activity-body">
