@@ -38,7 +38,7 @@ Open http://localhost:3000.
 2. Keep the framework preset as Next.js.
 3. Deploy. No database or API key is required for the current version.
 
-The optional `CRON_SECRET` variable is documented in `.env.example`. The included Vercel cron entry performs a daily server-side check. On the free Hobby plan, Vercel Cron is limited to daily schedules; the two-minute automatic refresh is performed by the open dashboard in the browser. A closed browser will not run that browser timer.
+No scheduled background job is configured in this version. The two-minute automatic refresh is performed by the open dashboard in the browser. A closed browser will not run that browser timer.
 
 ## Notifications and limitations
 
