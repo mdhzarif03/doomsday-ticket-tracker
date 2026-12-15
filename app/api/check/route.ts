@@ -72,7 +72,7 @@ async function inspectSource(url: string): Promise<SourceResult> {
     visible("script, style, noscript, svg, nav, footer").remove();
     const pageText = cleanText(visible("body").text());
     const titleNode = visible("a, h1, h2, h3, h4, article, li, [class*=movie], [class*=film], [class*=card]")
-      .filter((_, element) => TARGET_TITLE.test(cleanText($(element).text())))
+      .filter((_, element) => TARGET_TITLE.test(cleanText(visible(element).text())))
       .first();
 
     const titleFound = TARGET_TITLE.test(pageText) || structuredTitle || pageTitleHasMovie || rawHasTitle;
@@ -86,7 +86,7 @@ async function inspectSource(url: string): Promise<SourceResult> {
       relevantText = cleanText(context.text());
       const links = context.find("a[href], button").addBack("a[href], button");
       links.each((_, element) => {
-        const label = cleanText($(element).text());
+        const label = cleanText(visible(element).text());
         const href = String($(element).attr("href") ?? "");
         if (!bookingActionFound && (BOOKING_WORDS.test(label) || /ticket|book|showtime/i.test(href))) {
           bookingActionFound = true;
@@ -103,7 +103,7 @@ async function inspectSource(url: string): Promise<SourceResult> {
 
     const contextText = relevantText || pageText;
     const hasUpcomingSignal = UPCOMING_WORDS.test(contextText);
-    const hasBookingSignal = bookingActionFound || BOOKING_WORDS.test(contextText);
+    const hasBookingSignal = bookingActionFound || (Boolean(relevantText) && BOOKING_WORDS.test(relevantText));
     const status: CheckStatus = hasUpcomingSignal
       ? "upcoming"
       : titleFound && hasBookingSignal
